@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxa zero por modalidade | Protótipo</title>
+<style>
+  :root {
+    --white: #ffffff;
+    --surface: #f5f5f7;
+    --surface-2: #fafafa;
+    --ink: #1d1d1f;
+    --ink-2: #424245;
+    --muted: #6e6e73;
+    --muted-2: #757575;
+    --hair: rgba(0, 0, 0, 0.08);
+    --hair-strong: rgba(0, 0, 0, 0.14);
+    --blue: #2563eb;
+    --blue-tint: rgba(37, 99, 235, 0.08);
+    --blue-deep: #1d4ed8;
+    --green: #1f8a5b;
+    --green-tint: rgba(31, 138, 91, 0.08);
+    --amber: #b45309;
+    --amber-tint: rgba(180, 83, 9, 0.08);
+    --gray-50: #f9fafb;
+    --font-inter: Inter;
+    --font: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --r-xs: 6px; --r-sm: 10px; --r-md: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font);
+    color: var(--ink); background: var(--white);
+    -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.5;
+    overflow-x: hidden;
+  }
+  button, input { font: inherit; color: inherit; }
+  p { margin: 0; }
+  h1, h2 { margin: 0; }
+
+  /* ---------- Checkbox nativo (app/globals.css:106-141) ---------- */
+  input[type="checkbox"] {
+    -webkit-appearance: none; appearance: none;
+    display: inline-block; width: 1rem; height: 1rem; flex: none; margin: 0;
+    border: 1.5px solid var(--muted-2); border-radius: 4px;
+    background-color: var(--white); background-position: center; background-repeat: no-repeat;
+    vertical-align: middle; cursor: pointer;
+  }
+  input[type="checkbox"]:checked {
+    border-color: var(--blue); background-color: var(--blue);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='m3 8 3.2 3.2L13 4.5'/%3E%3C/svg%3E");
+    background-size: 12px 12px;
+  }
+  input[type="checkbox"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  /* ---------- Barra do protótipo (fora do mock) ---------- */
+  .proto-bar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--surface-2); border-bottom: 1px dashed var(--hair-strong);
+    font-size: 12px; color: var(--muted);
+  }
+  .proto-bar .in {
+    max-width: 960px; margin: 0 auto; padding: 8px 16px;
+    display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  }
+  .proto-tag { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; color: var(--muted-2); }
+  .proto-nav { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .proto-nav a { color: var(--blue); text-decoration: none; font-weight: 500; }
+  .proto-nav a:hover { text-decoration: underline; }
+
+  /* ---------- Casca ---------- */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+  .intro h1 { font-size: 20px; line-height: 28px; font-weight: 600; }
+  .intro p { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .screen { margin-top: 48px; scroll-margin-top: 56px; }
+  .screen-label {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+    margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px dashed var(--hair-strong);
+    font-size: 12px; color: var(--muted-2);
+  }
+  .screen-label strong { font-size: 13px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+  .screen-label code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .state-label { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--muted-2); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ---------- Tela 1: /admin/taxas (CommissionForm) ---------- */
+  .admin { max-width: 760px; }
+  .admin-intro { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+  .mod-card {
+    border: 0.5px solid var(--hair); border-radius: 12px; padding: 20px;
+    background: var(--white); margin-bottom: 16px;
+  }
+  .mod-card h2 { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 16px; }
+  .grid4 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px) { .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .flabel { display: block; font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .finput {
+    width: 100%; min-width: 0; border: 0.5px solid var(--hair-strong); border-radius: 8px;
+    padding: 10px 12px; font-size: 14px; color: var(--ink); outline: none; background: var(--white);
+  }
+  .finput:disabled { opacity: .6; background: var(--white); }
+  .finput:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .waive-box {
+    margin-top: 16px; display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid var(--hair); border-radius: 8px; background: var(--white); padding: 12px;
+    cursor: pointer;
+  }
+  .waive-box input { margin-top: 2px; }
+  .waive-title { display: block; font-size: 14px; color: var(--ink); }
+  .waive-help { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+  .warn {
+    margin-top: 16px; border-radius: 8px; background: var(--amber-tint); color: var(--amber);
+    padding: 12px 16px; font-size: 14px;
+  }
+  .example {
+    margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: var(--surface);
+    font-size: 13px; color: var(--muted);
+  }
+  .example p { margin: 2px 0; }
+  .example strong { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+  .btn-save {
+    width: 100%; background: var(--blue); color: var(--white); border: none; border-radius: 8px;
+    padding: 12px 24px; min-height: 44px; font-size: 14px; font-weight: 500; cursor: pointer;
+  }
+  @media (min-width: 640px) { .btn-save { width: auto; } }
+
+  /* ---------- Grátis e valor riscado ---------- */
+  .strike { text-decoration: line-through; color: var(--muted); }
+  .gratis { font-size: 14px; font-weight: 600; color: var(--green); }
+
+  /* ---------- Tela 2: checkout (CheckoutForm) ---------- */
+  .pair { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 768px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .summary { border: 1px solid var(--hair); border-radius: 16px; background: var(--white); padding: 16px; }
+  @media (min-width: 640px) { .summary { padding: 20px; } }
+  .summary h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .listing { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  .thumb {
+    width: 80px; height: 80px; flex: none; border-radius: 12px; background: #f3f4f6;
+    display: flex; align-items: center; justify-content: center; font-size: 10px; color: #9ca3af;
+  }
+  @media (min-width: 640px) { .thumb { width: 96px; height: 96px; } }
+  .listing-meta { min-width: 0; flex: 1; }
+  .kicker { margin: 0 0 4px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .025em; color: var(--muted); }
+  .listing-title { font-size: 15px; font-weight: 600; line-height: 20px; color: var(--ink); overflow-wrap: anywhere; }
+  .link { display: inline-flex; min-height: 32px; align-items: center; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--blue); text-decoration: none; }
+  .rental-box { margin-bottom: 20px; border-radius: 8px; background: var(--gray-50); padding: 12px; font-size: 13px; color: var(--ink-2); }
+  .rental-box > div + div { margin-top: 8px; }
+  .rental-box strong { font-weight: 500; color: var(--ink); text-align: right; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 14px; color: var(--muted); }
+  .row + .row { margin-top: 8px; }
+  .row .v { flex-shrink: 0; text-align: right; }
+  .row .v .gratis { margin-left: 6px; }
+  .total {
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    font-weight: 600; color: var(--ink);
+  }
+  .total .v { flex-shrink: 0; font-size: 18px; line-height: 28px; }
+  .pay-actions { margin-top: 16px; display: grid; gap: 8px; }
+  .btn-pay {
+    width: 100%; background: var(--blue); color: var(--white); border: none; border-radius: 8px;
+    padding: 14px 24px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer;
+  }
+  .btn-pay.secondary { background: var(--white); color: var(--ink); border: 1px solid var(--hair-strong); }
+
+  /* ---------- Tela 3: detalhe da transação ---------- */
+  .tx { max-width: 560px; }
+  .card { background: var(--white); border: 1px solid var(--hair); border-radius: var(--r-md); padding: 20px; }
+  @media (min-width: 640px) { .card { padding: 24px; } }
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .amount { font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em; color: var(--blue); }
+  .avatar {
+    width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--surface);
+    display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--muted);
+  }
+  .tx-dl {
+    margin: 20px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px;
+    border-top: 1px solid var(--hair); padding-top: 20px; font-size: 13px;
+  }
+  .tx-dl dt { color: var(--muted); }
+  .tx-dl dd { margin: 0; text-align: right; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+  .tx-dl dd .gratis { margin-left: 6px; }
+  .sub-label { margin: 32px 0 8px; }
+  .dispute-dl { margin: 0; display: grid; gap: 12px 24px; font-size: 12px; }
+  @media (min-width: 640px) { .dispute-dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .dispute-dl dt { color: var(--muted); }
+  .dispute-dl dd { margin: 2px 0 0; color: var(--ink); overflow-wrap: anywhere; }
+  .dispute-dl .full { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+
+<div class="proto-bar" aria-label="Navegação do protótipo">
+  <div class="in">
+    <span class="proto-tag">Protótipo</span>
+    <nav class="proto-nav" aria-label="Telas">
+      <a href="#admin-taxas">1. Admin de taxas</a>
+      <a href="#checkout">2. Checkout</a>
+      <a href="#transacao">3. Detalhe da transação</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="intro">
+    <h1>Taxa zero por modalidade · Protótipo</h1>
+    <p>Dados fictícios. Três telas: admin, checkout e detalhe da transação.</p>
+  </header>
+
+  <!-- =========================================================
+       1. /admin/taxas (molde CommissionForm)
+       ========================================================= -->
+  <section id="admin-taxas" class="screen">
+    <div class="screen-label"><strong>Tela 1 · Admin de taxas</strong><code>/admin/taxas</code></div>
+
+    <div class="admin">
+      <p class="admin-intro">
+        Alterar uma taxa vale só para transações futuras. O valor cobrado fica gravado
+        em cada transação no momento da compra.
+      </p>
+
+      <!-- Venda de equipamento: normal -->
+      <section class="mod-card" aria-labelledby="h-venda">
+        <h2 id="h-venda">Venda de equipamento</h2>
+        <form onsubmit="return false">
+          <div class="grid4">
+            <div><label class="flabel" for="v-pct">Percentual (%)</label><input class="finput" id="v-pct" type="text" inputmode="decimal" value="10"></div>
+            <div><label class="flabel" for="v-thr">Limite da primeira faixa (R$)</label><input class="finput" id="v-thr" type="text" inputmode="decimal" value="15000"></div>
+            <div><label class="flabel" for="v-abv">Percentual sobre excedente (%)</label><input class="finput" id="v-abv" type="text" inputmode="decimal" value="5"></div>
+            <div><label class="flabel" for="v-min">Piso da comissão (R$)</label><input class="finput" id="v-min" type="text" inputmode="decimal" value="10"></div>
+          </div>
+          <label class="waive-box">
+            <input type="checkbox" aria-describedby="v-help">
+            <span>
+              <span class="waive-title">Isentar a taxa desta modalidade</span>
+              <span class="waive-help" id="v-help">O comprador paga só o preço do anúncio. A Dent2Dent paga a tarifa da Pagar.me. Os percentuais abaixo ficam guardados para quando a taxa voltar.</span>
+            </span>
+          </label>
+          <div class="example">
+            <p>Anunciante recebe <strong>R$ 5.000,00</strong> · comprador paga <strong>R$ 5.500,00</strong> (taxa de R$ 500,00)</p>
+            <p>Anunciante recebe <strong>R$ 20.000,00</strong> · comprador paga <strong>R$ 21.750,00</strong> (taxa de R$ 1.750,00)</p>
+          </div>
+          <div class="actions"><button class="btn-save" type="submit">Salvar</button></div>
+        </form>
+      </section>
+
+      <!-- Aluguel de equipamento: isento -->
+      <section class="mod-card" aria-labelledby="h-aleq">
+        <h2 id="h-aleq">Aluguel de equipamento</h2>
+        <form onsubmit="return false">
+          <div class="grid4">
+            <div><label class="flabel" for="a-pct">Percentual (%)</label><input class="finput" id="a-pct" type="text" inputmode="decimal" value="12" disabled></div>
+            <div><label class="flabel" for="a-thr">Limite da primeira faixa (R$)</label><input class="finput" id="a-thr" type="text" inputmode="decimal" value="" disabled></div>
+            <div><label class="flabel" for="a-abv">Percentual sobre excedente (%)</label><input class="finput" id="a-abv" type="text" inputmode="decimal" value="" disabled></div>
+            <div><label class="flabel" for="a-min">Piso da comissão (R$)</label><input class="finput" id="a-min" type="text" inputmode="decimal" value="10" disabled></div>
+          </div>
+          <label class="waive-box">
+            <input type="checkbox" checked aria-describedby="a-help">
+            <span>
+              <span class="waive-title">Isentar a taxa desta modalidade</span>
+              <span class="waive-help" id="a-help">O comprador paga só o preço do anúncio. A Dent2Dent paga a tarifa da Pagar.me. Os percentuais abaixo ficam guardados para quando a taxa voltar.</span>
+            </span>
+          </label>
+          <p class="warn" role="status">Taxa isenta. Novas compras desta modalidade saem sem taxa de serviço.</p>
+          <div class="example">
+            <p>Anunciante recebe <strong>R$ 5.000,00</strong> · comprador paga <strong>R$ 5.000,00</strong> (taxa grátis; seria R$ 600,00)</p>
+            <p>Anunciante recebe <strong>R$ 20.000,00</strong> · comprador paga <strong>R$ 20.000,00</strong> (taxa grátis; seria R$ 2.400,00)</p>
+          </div>
+          <div class="actions"><button class="btn-save" type="submit">Salvar</button></div>
+        </form>
+      </section>
+
+      <!-- Aluguel de consultório: normal -->
+      <section class="mod-card" aria-labelledby="h-alco">
+        <h2 id="h-alco">Aluguel de consultório</h2>
+        <form onsubmit="return false">
+          <div class="grid4">
+            <div><label class="flabel" for="c-pct">Percentual (%)</label><input class="finput" id="c-pct" type="text" inputmode="decimal" value="10"></div>
+            <div><label class="flabel" for="c-thr">Limite da primeira faixa (R$)</label><input class="finput" id="c-thr" type="text" inputmode="decimal" value="" disabled></div>
+            <div><label class="flabel" for="c-abv">Percentual sobre excedente (%)</label><input class="finput" id="c-abv" type="text" inputmode="decimal" value="" disabled></div>
+            <div><label class="flabel" for="c-min">Piso da comissão (R$)</label><input class="finput" id="c-min" type="text" inputmode="decimal" value="10"></div>
+          </div>
+          <label class="waive-box">
+            <input type="checkbox" aria-describedby="c-help">
+            <span>
+              <span class="waive-title">Isentar a taxa desta modalidade</span>
+              <span class="waive-help" id="c-help">O comprador paga só o preço do anúncio. A Dent2Dent paga a tarifa da Pagar.me. Os percentuais abaixo ficam guardados para quando a taxa voltar.</span>
+            </span>
+          </label>
+          <div class="example">
+            <p>Anunciante recebe <strong>R$ 5.000,00</strong> · comprador paga <strong>R$ 5.500,00</strong> (taxa de R$ 500,00)</p>
+            <p>Anunciante recebe <strong>R$ 20.000,00</strong> · comprador paga <strong>R$ 22.000,00</strong> (taxa de R$ 2.000,00)</p>
+          </div>
+          <div class="actions"><button class="btn-save" type="submit">Salvar</button></div>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. Checkout (molde CheckoutForm, bloco de resumo)
+       ========================================================= -->
+  <section id="checkout" class="screen">
+    <div class="screen-label"><strong>Tela 2 · Checkout</strong><code>/anuncios/[id]/alugar</code><code>/anuncios/[id]/comprar</code></div>
+
+    <div class="pair">
+      <div>
+        <p class="state-label">Modalidade isenta</p>
+        <section class="summary" aria-labelledby="sum-isenta">
+          <h2 id="sum-isenta">Resumo do aluguel</h2>
+          <div class="listing">
+            <div class="thumb" aria-hidden="true">Sem foto</div>
+            <div class="listing-meta">
+              <p class="kicker">Anúncio para aluguel</p>
+              <p class="listing-title">Autoclave Cristófoli 21L</p>
+              <a class="link" href="#checkout">Ver anúncio</a>
+            </div>
+          </div>
+          <div class="rental-box">
+            <div class="row" style="color:inherit;font-size:inherit"><span>Período</span><strong>10/01 a 11/01</strong></div>
+            <div class="row" style="color:inherit;font-size:inherit"><span>Transporte</span><strong>Retirada pelo locatário</strong></div>
+          </div>
+          <div class="row"><span>Preço do anúncio</span><span class="v">R$ 250,00 × 2 diárias</span></div>
+          <div class="row"><span>Subtotal</span><span class="v">R$ 500,00</span></div>
+          <div class="row"><span>Taxa de serviço Dent2Dent</span><span class="v"><s class="strike">R$ 60,00</s><span class="gratis">Grátis</span></span></div>
+          <div class="total"><span>Total a pagar</span><span class="v">R$ 500,00</span></div>
+        </section>
+        <div class="pay-actions">
+          <button class="btn-pay" type="button">Pagar R$ 500,00</button>
+          <button class="btn-pay secondary" type="button">Gerar PIX de R$ 500,00</button>
+        </div>
+      </div>
+
+      <div>
+        <p class="state-label">Modalidade com taxa (hoje)</p>
+        <section class="summary" aria-labelledby="sum-taxa">
+          <h2 id="sum-taxa">Resumo do aluguel</h2>
+          <div class="listing">
+            <div class="thumb" aria-hidden="true">Sem foto</div>
+            <div class="listing-meta">
+              <p class="kicker">Anúncio para aluguel</p>
+              <p class="listing-title">Autoclave Cristófoli 21L</p>
+              <a class="link" href="#checkout">Ver anúncio</a>
+            </div>
+          </div>
+          <div class="rental-box">
+            <div class="row" style="color:inherit;font-size:inherit"><span>Período</span><strong>10/01 a 11/01</strong></div>
+            <div class="row" style="color:inherit;font-size:inherit"><span>Transporte</span><strong>Retirada pelo locatário</strong></div>
+          </div>
+          <div class="row"><span>Preço do anúncio</span><span class="v">R$ 250,00 × 2 diárias</span></div>
+          <div class="row"><span>Subtotal</span><span class="v">R$ 500,00</span></div>
+          <div class="row"><span>Taxa de serviço Dent2Dent</span><span class="v">R$ 60,00</span></div>
+          <div class="total"><span>Total a pagar</span><span class="v">R$ 560,00</span></div>
+        </section>
+        <div class="pay-actions">
+          <button class="btn-pay" type="button">Pagar R$ 560,00</button>
+          <button class="btn-pay secondary" type="button">Gerar PIX de R$ 560,00</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. Detalhe da transação, visão do comprador
+       ========================================================= -->
+  <section id="transacao" class="screen">
+    <div class="screen-label"><strong>Tela 3 · Detalhe da transação</strong><code>/dashboard/transacoes/[id]</code><span>visão do comprador</span></div>
+
+    <div class="tx">
+      <section class="card" aria-labelledby="tx-title">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Valor pago</p>
+            <p class="amount">R$ 500,00</p>
+          </div>
+          <span class="avatar" aria-hidden="true">C</span>
+        </div>
+        <h2 id="tx-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Resumo da transação</h2>
+        <dl class="tx-dl">
+          <dt>Anunciante</dt><dd>Clínica Exemplo</dd>
+          <dt>Período</dt><dd>10/01 a 11/01 (2 diárias)</dd>
+          <dt>Logística</dt><dd>Retirada pelo locatário</dd>
+          <dt>Cálculo</dt><dd>R$ 250,00 × 2 diárias</dd>
+          <dt>Taxa Dent2Dent</dt><dd><s class="strike">R$ 60,00</s><span class="gratis">Grátis</span></dd>
+        </dl>
+      </section>
+
+      <p class="state-label sub-label">Disputa no admin (/admin/disputas/[id])</p>
+      <section class="card" aria-label="Valores da disputa no admin">
+        <dl class="dispute-dl">
+          <div><dt>Comprador</dt><dd>Ana Souza</dd></div>
+          <div><dt>Vendedor</dt><dd>Clínica Exemplo</dd></div>
+          <div><dt>Modalidade</dt><dd>Aluguel de equipamento</dd></div>
+          <div class="full"><dt>Valores</dt><dd>Pago R$ 500,00 · vendedor R$ 500,00 · taxa isenta (seria R$ 60,00) · Pix</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Demo: marcar/desmarcar a isenção num card do admin troca o estado (campos, aviso e exemplo).
+  (function () {
+    function brl(n) { return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }).replace(/ /g, " "); }
+    function taxa(card, v) {
+      var pct = Number(card.querySelector('[id$="-pct"]').value);
+      var thr = card.querySelector('[id$="-thr"]').value.trim();
+      var abv = card.querySelector('[id$="-abv"]').value.trim();
+      var min = Number(card.querySelector('[id$="-min"]').value);
+      var fee;
+      if (thr !== "" && abv !== "" && v > Number(thr)) {
+        fee = Number(thr) * pct / 100 + (v - Number(thr)) * Number(abv) / 100;
+      } else {
+        fee = v * pct / 100;
+      }
+      return Math.max(fee, min);
+    }
+    function render(card) {
+      var isento = card.querySelector('.waive-box input').checked;
+      var tiered = card.querySelector('[id$="-thr"]').value.trim() !== "";
+      card.querySelectorAll('.grid4 .finput').forEach(function (inp) {
+        var fixo = !tiered && /-(thr|abv)$/.test(inp.id);
+        inp.disabled = isento || fixo;
+      });
+      var warn = card.querySelector('.warn');
+      if (isento && !warn) {
+        warn = document.createElement('p');
+        warn.className = 'warn'; warn.setAttribute('role', 'status');
+        warn.textContent = 'Taxa isenta. Novas compras desta modalidade saem sem taxa de serviço.';
+        card.querySelector('.waive-box').after(warn);
+      } else if (!isento && warn) { warn.remove(); }
+      card.querySelector('.example').innerHTML = [5000, 20000].map(function (v) {
+        var f = taxa(card, v);
+        return isento
+          ? '<p>Anunciante recebe <strong>' + brl(v) + '</strong> · comprador paga <strong>' + brl(v) + '</strong> (taxa grátis; seria ' + brl(f) + ')</p>'
+          : '<p>Anunciante recebe <strong>' + brl(v) + '</strong> · comprador paga <strong>' + brl(v + f) + '</strong> (taxa de ' + brl(f) + ')</p>';
+      }).join('');
+    }
+    document.querySelectorAll('.mod-card').forEach(function (card) {
+      card.querySelector('.waive-box input').addEventListener('change', function () { render(card); });
+      card.querySelectorAll('.grid4 .finput').forEach(function (inp) {
+        inp.addEventListener('input', function () { render(card); });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

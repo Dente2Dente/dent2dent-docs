@@ -1,6 +1,6 @@
 // Fonte única do que a home lista. Quem escreve é o scripts/publicar.py.
 window.DOCS_MANIFEST = {
-  "generated": "2026-11-20",
+  "generated": "2026-12-07",
   "docs": [
     {
       "projeto": "dent2dent-skills",
@@ -23,6 +23,20 @@ window.DOCS_MANIFEST = {
       "issue": null,
       "spec": "design.html",
       "prototipo": null
+    },
+    {
+      "projeto": "dent2dent",
+      "projetoNome": "Dent2Dent",
+      "slug": "taxa-zero",
+      "titulo": "Taxa zero por modalidade",
+      "data": "2026-12-07",
+      "nota": "Lançar sem taxa de serviço, com o pagamento ainda pela plataforma",
+      "issue": {
+        "numero": 41,
+        "url": "https://github.com/Diogo-Salvio/dent2dent/issues/41"
+      },
+      "spec": null,
+      "prototipo": "prototipo.html"
     }
   ]
 };
