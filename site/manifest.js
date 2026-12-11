@@ -1,6 +1,6 @@
 // Fonte única do que a home lista. Quem escreve é o scripts/publicar.py.
 window.DOCS_MANIFEST = {
-  "generated": "2026-12-07",
+  "generated": "2026-12-11",
   "docs": [
     {
       "projeto": "dent2dent-skills",
@@ -34,6 +34,20 @@ window.DOCS_MANIFEST = {
       "issue": {
         "numero": 41,
         "url": "https://github.com/Diogo-Salvio/dent2dent/issues/41"
+      },
+      "spec": null,
+      "prototipo": "prototipo.html"
+    },
+    {
+      "projeto": "dent2dent",
+      "projetoNome": "Dent2Dent",
+      "slug": "seo-local",
+      "titulo": "SEO local e marca da Dent2Dent",
+      "data": "2026-12-11",
+      "nota": "A Dent2Dent não aparece no Google: 0 cliques e 3 páginas indexadas",
+      "issue": {
+        "numero": 79,
+        "url": "https://github.com/Diogo-Salvio/dent2dent/issues/79"
       },
       "spec": null,
       "prototipo": "prototipo.html"
