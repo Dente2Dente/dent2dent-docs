@@ -1,6 +1,6 @@
 // Fonte única do que a home lista. Quem escreve é o scripts/publicar.py.
 window.DOCS_MANIFEST = {
-  "generated": "2026-12-11",
+  "generated": "2026-12-17",
   "docs": [
     {
       "projeto": "dent2dent-skills",
@@ -48,6 +48,20 @@ window.DOCS_MANIFEST = {
       "issue": {
         "numero": 79,
         "url": "https://github.com/Diogo-Salvio/dent2dent/issues/79"
+      },
+      "spec": null,
+      "prototipo": "prototipo.html"
+    },
+    {
+      "projeto": "dent2dent",
+      "projetoNome": "Dent2Dent",
+      "slug": "troca-estudante-dentista",
+      "titulo": "Troca de estudante para dentista",
+      "data": "2026-12-17",
+      "nota": "Estudante formado não tem como virar dentista sem criar outra conta",
+      "issue": {
+        "numero": 120,
+        "url": "https://github.com/Diogo-Salvio/dent2dent/issues/120"
       },
       "spec": null,
       "prototipo": "prototipo.html"
